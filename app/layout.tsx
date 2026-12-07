@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Schibsted_Grotesk } from "next/font/google";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <WhatsAppButton />
+        <GoogleTagManager />
       </body>
     </html>
   );
