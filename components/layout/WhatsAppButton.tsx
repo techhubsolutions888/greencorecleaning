@@ -1,4 +1,5 @@
 import { business } from "@/config/business";
+import { trackClick } from "@/lib/analytics";
 
 const message = `Hi ${business.name}, I'd like to ask about a cleaning service.`;
 
@@ -6,7 +7,7 @@ const message = `Hi ${business.name}, I'd like to ask about a cleaning service.`
 // A plain link with an inline icon: a Server Component, so it ships no
 // JavaScript, makes no extra requests and causes no layout shift (it's fixed,
 // so it never pushes content). Hidden until a WhatsApp number is confirmed in
-// config/business.ts. The data attribute is a hook for future click tracking.
+// config/business.ts. Clicks are measured by GTM via the data-track attributes.
 export function WhatsAppButton() {
   if (!business.whatsapp) return null;
 
@@ -18,7 +19,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp (opens in a new tab)"
-      data-track="whatsapp-float"
+      {...trackClick("whatsapp_click", "floating_button")}
       className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 grid size-14 place-items-center rounded-full bg-action text-white shadow-soft outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary motion-safe:transition-transform motion-safe:duration-200 hover:bg-primary motion-safe:hover:-translate-y-0.5 md:bottom-[max(2rem,env(safe-area-inset-bottom))] md:right-8"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-current">

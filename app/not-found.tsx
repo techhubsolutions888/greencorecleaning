@@ -39,7 +39,7 @@ export default function NotFound() {
                 <span className="relative">Back to home</span>
                 <ArrowIcon className="relative size-5" />
               </Link>
-              <QuoteLink className="inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+              <QuoteLink trackLocation="not_found_page" className="inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
                 Get a free quote
                 <ArrowIcon className="size-4" />
               </QuoteLink>

@@ -6,6 +6,7 @@ import { submitContact, type ContactState } from "@/app/actions/contact";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { FieldError, FieldIdPrefix, TextField } from "@/components/ui/fields";
 import { SpamTraps } from "@/components/ui/SpamTraps";
+import { trackLead } from "@/lib/analytics";
 import { contactSchema, toContactFieldErrors, type ContactFieldErrors, type ContactFieldName } from "@/lib/contact-validation";
 
 const initialState: ContactState = { status: "idle" };
@@ -24,6 +25,12 @@ export function ContactForm() {
   useEffect(() => {
     if (state.status === "success") successRef.current?.focus();
   }, [state.status]);
+
+  // Count the lead once the server confirms a genuine, delivered message.
+  const leadId = state.status === "success" ? state.leadId : undefined;
+  useEffect(() => {
+    if (leadId) trackLead(leadId, { form_type: "contact" });
+  }, [leadId]);
 
   const serverErrors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
   function errorFor(name: ContactFieldName) {

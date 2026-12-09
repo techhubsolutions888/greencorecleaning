@@ -91,6 +91,7 @@ export function FeaturedServices() {
                   <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                     <QuoteLink
                       service={service.slug}
+                      trackLocation="home_services"
                       className="relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-control bg-action px-6 font-semibold text-white before:absolute before:inset-0 before:bg-primary before:opacity-0 before:transition-opacity hover:before:opacity-20"
                     >
                       <span className="relative">Get a free quote</span>

@@ -132,6 +132,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
           </ul>
           <QuoteLink
             service={project.service}
+            trackLocation="projects_page"
             className="group mt-6 inline-flex items-center gap-2 font-semibold text-action underline-offset-4 hover:underline"
           >
             Get a quote for {serviceName(project.service)}

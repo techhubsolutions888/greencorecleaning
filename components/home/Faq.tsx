@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { faqs } from "@/config/faqs";
+import { trackClick } from "@/lib/analytics";
 
 // Objection handling right before the quote form. Native <details> gives a
 // keyboard- and screen-reader-friendly accordion with no JavaScript, and the
@@ -67,6 +68,7 @@ export function Faq() {
             </p>
             <a
               href="#quote"
+              {...trackClick("quote_cta_click", "home_faq")}
               className="relative mt-5 inline-flex h-12 items-center gap-2 overflow-hidden rounded-control bg-action px-6 font-semibold text-white before:absolute before:inset-0 before:bg-primary before:opacity-0 before:transition-opacity hover:before:opacity-20"
             >
               <span className="relative">Get a free quote</span>

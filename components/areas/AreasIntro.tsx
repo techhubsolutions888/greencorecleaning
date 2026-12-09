@@ -24,7 +24,7 @@ export function AreasIntro() {
             Hobart, Kingborough and the Eastern Shore. Find yours below, or ask
             us about a suburb nearby.
           </p>
-          <QuoteLink className="relative mt-7 inline-flex h-14 items-center gap-2 overflow-hidden rounded-control bg-action px-8 text-[1.0625rem] font-semibold text-white shadow-soft before:absolute before:inset-0 before:bg-primary before:opacity-0 before:transition-opacity hover:before:opacity-20">
+          <QuoteLink trackLocation="areas_page" className="relative mt-7 inline-flex h-14 items-center gap-2 overflow-hidden rounded-control bg-action px-8 text-[1.0625rem] font-semibold text-white shadow-soft before:absolute before:inset-0 before:bg-primary before:opacity-0 before:transition-opacity hover:before:opacity-20">
             <span className="relative">Get my free quote</span>
             <ArrowIcon className="relative size-5" />
           </QuoteLink>

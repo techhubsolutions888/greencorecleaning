@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { cleaningChecklist } from "@/config/cleaning-checklist";
+import { trackClick } from "@/lib/analytics";
 import { RoomChecklist } from "./RoomChecklist";
 
 // Trust through transparency: instead of claiming quality, show exactly what a
@@ -28,6 +29,7 @@ export function CleaningStandards() {
             </p>
             <a
               href="#quote"
+              {...trackClick("quote_cta_click", "home_standards")}
               className="mt-8 inline-flex h-12 items-center gap-2 rounded-control bg-secondary-light px-6 font-semibold text-primary transition-colors hover:bg-white"
             >
               Get your free quote

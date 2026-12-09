@@ -30,6 +30,7 @@ import {
   services,
   servicesByCategory,
 } from "@/config/services";
+import { trackLead } from "@/lib/analytics";
 import { QUOTE_PREFILL_EVENT } from "@/lib/quote-prefill";
 import {
   quoteSchema,
@@ -95,6 +96,13 @@ export function QuoteRequestForm() {
   useEffect(() => {
     if (state.status === "success") successRef.current?.focus();
   }, [state.status]);
+
+  // Count the lead once the server confirms a genuine, delivered request.
+  const leadId = state.status === "success" ? state.leadId : undefined;
+  const leadService = state.status === "success" ? state.service : undefined;
+  useEffect(() => {
+    if (leadId) trackLead(leadId, { form_type: "quote", service: leadService });
+  }, [leadId, leadService]);
 
   const serverErrors =
     state.status === "error" ? (state.fieldErrors ?? {}) : {};

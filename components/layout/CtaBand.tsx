@@ -28,6 +28,7 @@ export function CtaBand({
         </div>
         <QuoteLink
           service={service}
+          trackLocation="cta_band"
           className="relative inline-flex h-14 shrink-0 items-center gap-2 self-start overflow-hidden rounded-control bg-action px-8 text-[1.0625rem] font-semibold text-white shadow-soft before:absolute before:inset-0 before:bg-primary before:opacity-0 before:transition-opacity hover:before:opacity-20 lg:self-center"
         >
           <span className="relative">Get my free quote</span>

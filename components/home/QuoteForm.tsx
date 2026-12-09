@@ -5,6 +5,7 @@ import { SelectChevron, selectClass } from "@/components/ui/form";
 import { OTHER_SUBURB } from "@/config/quote-form";
 import { serviceAreas } from "@/config/service-areas";
 import { serviceCategories, servicesByCategory } from "@/config/services";
+import { trackClick } from "@/lib/analytics";
 import { goToQuote } from "@/lib/quote-prefill";
 
 type QuoteFormProps = {
@@ -76,6 +77,7 @@ export function QuoteForm({ className = "", secondaryAction }: QuoteFormProps) {
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <button
           type="submit"
+          {...trackClick("quote_cta_click", "hero")}
           className="relative inline-flex h-14 shrink-0 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-control bg-action px-8 text-[1.0625rem] font-semibold text-white shadow-soft before:absolute before:inset-0 before:bg-primary before:opacity-0 before:transition-opacity hover:before:opacity-20"
         >
           <span className="relative">Get my free quote</span>

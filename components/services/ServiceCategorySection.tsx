@@ -58,7 +58,7 @@ export function ServiceCategorySection({ category, tinted = false }: { category:
                   <h3 className="text-2xl font-bold lg:col-span-4">{service.name}</h3>
                   <p className="max-w-[52ch] leading-[1.6] lg:col-span-5">{service.summary}</p>
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-3 lg:justify-end">
-                    <QuoteLink service={service.slug} className={quoteButtonClass}>
+                    <QuoteLink service={service.slug} trackLocation="services_page" className={quoteButtonClass}>
                       <span className="relative">Get a quote</span>
                       <ArrowIcon className="relative size-4" />
                     </QuoteLink>
@@ -108,7 +108,7 @@ function FeaturedRow({ service, reversed }: { service: Service; reversed: boolea
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <QuoteLink service={service.slug} className={quoteButtonClass}>
+            <QuoteLink service={service.slug} trackLocation="services_page" className={quoteButtonClass}>
               <span className="relative">Get a free quote</span>
               <ArrowIcon className="relative size-4" />
             </QuoteLink>

@@ -36,7 +36,7 @@ export function Footer() {
             <p className="mt-6 max-w-[34ch] leading-[1.6] text-white/75">
               Home and property cleaning in {business.area}.
             </p>
-            <QuoteLink className="mt-7 inline-flex h-12 items-center gap-2 rounded-control bg-secondary-light px-6 font-semibold text-primary transition-colors hover:bg-white">
+            <QuoteLink trackLocation="footer" className="mt-7 inline-flex h-12 items-center gap-2 rounded-control bg-secondary-light px-6 font-semibold text-primary transition-colors hover:bg-white">
               Get a free quote
               <ArrowIcon className="size-4" />
             </QuoteLink>

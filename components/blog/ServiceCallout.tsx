@@ -20,6 +20,7 @@ export function ServiceCallout({ service }: { service: string }) {
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         <QuoteLink
           service={item.slug}
+          trackLocation="blog_post"
           className="inline-flex h-12 items-center gap-2 rounded-control bg-secondary-light px-6 font-semibold text-primary transition-colors hover:bg-white"
         >
           Get a free quote

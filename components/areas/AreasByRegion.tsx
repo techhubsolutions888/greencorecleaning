@@ -5,6 +5,7 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { CheckBadge } from "@/components/ui/CheckBadge";
 import { business } from "@/config/business";
 import { areasByRegion, serviceRegions } from "@/config/service-areas";
+import { trackClick } from "@/lib/analytics";
 
 // The full list of serviced suburbs, grouped by region, in a card over the
 // same map as the homepage. Each suburb has an id, so links elsewhere on the
@@ -78,6 +79,7 @@ export function AreasByRegion() {
                 {business.whatsapp && (
                   <a
                     href={`https://wa.me/${business.whatsapp}`}
+                    {...trackClick("whatsapp_click", "areas_page")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 font-semibold text-action underline-offset-4 hover:underline"

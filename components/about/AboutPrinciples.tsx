@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { about } from "@/config/about";
+import { trackClick } from "@/lib/analytics";
 
 // How we work: an editorial two-column list rather than icon cards. Each point
 // links to the part of the site that backs it up.
@@ -29,6 +30,7 @@ export function AboutPrinciples() {
                 <p className="mt-3 max-w-[46ch] leading-[1.7] text-white/80">{principle.text}</p>
                 <Link
                   href={principle.link.href}
+                  {...(principle.link.href.endsWith("#quote") && trackClick("quote_cta_click", "about_page"))}
                   className="group mt-5 inline-flex items-center gap-2 self-start font-semibold text-secondary-light underline-offset-4 hover:underline"
                 >
                   {principle.link.label}

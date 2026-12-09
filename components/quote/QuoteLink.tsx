@@ -1,10 +1,13 @@
 "use client";
 
+import { trackClick, type TrackLocation } from "@/lib/analytics";
 import { goToQuote, isQuoteFormVisible, quoteHref, type QuotePrefill } from "@/lib/quote-prefill";
 
 type QuoteLinkProps = QuotePrefill & {
   className?: string;
   children: React.ReactNode;
+  /** Where the link sits, for quote_cta_click tracking in GTM (lib/analytics.ts). */
+  trackLocation: TrackLocation;
 };
 
 // A link to the quote form with the service (and/or suburb) preselected.
@@ -13,7 +16,7 @@ type QuoteLinkProps = QuotePrefill & {
 // - on other pages it does a full page load. Next.js would otherwise handle
 //   the click client-side and restore the cached homepage, whose form never
 //   sees the new ?service= value.
-export function QuoteLink({ service, suburb, className, children }: QuoteLinkProps) {
+export function QuoteLink({ service, suburb, className, children, trackLocation }: QuoteLinkProps) {
   const href = quoteHref({ service, suburb });
   return (
     <a
@@ -24,6 +27,7 @@ export function QuoteLink({ service, suburb, className, children }: QuoteLinkPro
         else window.location.assign(href);
       }}
       className={className}
+      {...trackClick("quote_cta_click", trackLocation)}
     >
       {children}
     </a>

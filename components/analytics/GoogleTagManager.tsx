@@ -18,7 +18,7 @@ export function GoogleTagManager() {
   if (!gtmId) return null;
 
   const init = `
-window.dataLayer = window.dataLayer || [];
+window. = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 gtag("consent", "default", ${JSON.stringify(consentDefaults)});
 window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });

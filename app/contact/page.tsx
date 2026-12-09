@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { business } from "@/config/business";
 import { serviceAreaHref, serviceAreas } from "@/config/service-areas";
+import { trackClick, type ClickEvent } from "@/lib/analytics";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -17,10 +18,20 @@ export const metadata: Metadata = {
 
 // Contact details only appear once they're verified in config/business.ts.
 const contactMethods = [
-  business.phone && { label: "Call us", value: business.phone, href: `tel:${business.phone.replace(/\s/g, "")}` },
-  business.whatsapp && { label: "WhatsApp", value: "Message us on WhatsApp", href: `https://wa.me/${business.whatsapp}` },
-  business.email && { label: "Email", value: business.email, href: `mailto:${business.email}` },
-].filter((method): method is { label: string; value: string; href: string } => Boolean(method));
+  business.phone && {
+    label: "Call us",
+    value: business.phone,
+    href: `tel:${business.phone.replace(/\s/g, "")}`,
+    track: "click_to_call",
+  },
+  business.whatsapp && {
+    label: "WhatsApp",
+    value: "Message us on WhatsApp",
+    href: `https://wa.me/${business.whatsapp}`,
+    track: "whatsapp_click",
+  },
+  business.email && { label: "Email", value: business.email, href: `mailto:${business.email}`, track: "email_click" },
+].filter((method): method is { label: string; value: string; href: string; track: ClickEvent } => Boolean(method));
 
 // No entrance animations on this page: content appears at once.
 export default function ContactPage() {
@@ -53,7 +64,7 @@ export default function ContactPage() {
                   Our quote form asks for the details we need, like your property size and the service, so we can send
                   you an accurate price. It&apos;s free and there&apos;s no obligation.
                 </p>
-                <QuoteLink className="mt-6 inline-flex h-12 items-center gap-2 rounded-control bg-secondary-light px-6 font-semibold text-primary transition-colors hover:bg-white">
+                <QuoteLink trackLocation="contact_page" className="mt-6 inline-flex h-12 items-center gap-2 rounded-control bg-secondary-light px-6 font-semibold text-primary transition-colors hover:bg-white">
                   Get a free quote
                   <ArrowIcon className="size-4" />
                 </QuoteLink>
@@ -66,7 +77,7 @@ export default function ContactPage() {
                     {contactMethods.map((method) => (
                       <li key={method.label}>
                         <p className="text-sm text-charcoal">{method.label}</p>
-                        <a href={method.href} className="font-display text-lg font-bold text-primary underline-offset-4 hover:underline">
+                        <a href={method.href} {...trackClick(method.track, "contact_page")} className="font-display text-lg font-bold text-primary underline-offset-4 hover:underline">
                           {method.value}
                         </a>
                       </li>
