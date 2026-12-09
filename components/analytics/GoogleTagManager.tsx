@@ -29,6 +29,7 @@ window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
   d.head.appendChild(s);
 })(document);
 `;
+// here
 
   return (
     <Script id="gtm-init" strategy="afterInteractive">
