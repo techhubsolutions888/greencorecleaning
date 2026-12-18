@@ -23,7 +23,7 @@ export const about = {
       "We believe trust is earned through consistent work and honest communication. Our goal is to build lasting relationships with our clients, so they can feel confident their property is in good hands.",
     ],
     signoff: "Your property, our commitment.",
-    founderName: "Alejandra & Yhonn",
+    founderName: "Maria & Yhonn",
     founderRole: "Founders",
   },
 

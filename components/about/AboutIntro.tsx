@@ -30,12 +30,12 @@ export function AboutIntro() {
           </p>
         </div>
 
-        <Reveal delay={0.1} className="mt-12 md:mt-16">
+        {/* <Reveal delay={0.1} className="mt-12 md:mt-16">
           <PhotoPlaceholder
             label="Wide photo of the founder or team at work in a Hobart home"
             className="aspect-[4/3] sm:aspect-[21/9]"
           />
-        </Reveal>
+        </Reveal> */}
       </div>
     </section>
   );
