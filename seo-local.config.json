@@ -1,0 +1,120 @@
+{
+  "$comment": "Configuración del sistema de páginas SEO locales (skill .claude/skills/paginas-locales). Es lo único que cambia entre proyectos, junto con los CSV de data/ y las plantillas de app/.",
+
+  "brand": "Green Core Cleaning",
+  "siteUrlFrom": "config/site.ts (absoluteUrl)",
+  "contentLanguage": "en-AU",
+  "chatLanguage": "es",
+  "region": "Greater Hobart, Tasmania",
+
+  "projectContext": [
+    "CLAUDE.md",
+    "PRODUCT.md",
+    "config/business.ts",
+    "config/services.ts",
+    "config/service-areas.ts",
+    "lib/structured-data.ts",
+    "lib/quote-prefill.ts"
+  ],
+
+  "data": {
+    "suburbs": "data/suburbios.csv",
+    "services": "data/servicios.csv",
+    "log": "data/paginas-creadas.csv"
+  },
+
+  "links": {
+    "quote": "lib/quote-prefill.ts → quoteHref({ service, suburb }), p. ej. /?service=airbnb-cleaning&suburb=sandy-bay#quote",
+    "service": "config/services.ts → serviceHref(slug)",
+    "suburbHub": "/service-areas",
+    "map": "/service-areas#{suburb} (la entrada del suburbio sobre el mapa de zonas). Toda página de suburbio debe enlazarlo; si el modelo no tiene campo para ello, lo pinta la plantilla."
+  },
+
+  "pageTypes": {
+    "suburb": {
+      "label": "Página de suburbio",
+      "route": "/service-areas/{suburb}",
+      "dir": "content/areas",
+      "file": "{suburb}.ts",
+      "model": "content/areas/types.ts",
+      "modelName": "AreaPage",
+      "registry": "content/areas/index.ts",
+      "template": "app/service-areas/[slug]/page.tsx",
+      "keys": { "suburb": "slug" },
+      "fields": {
+        "title": "seo.title",
+        "description": "seo.description",
+        "h1": "h1",
+        "primaryKeyword": "seo.primaryKeyword",
+        "faq": "faqs",
+        "faqQuestion": "question",
+        "faqAnswer": "answer",
+        "nearby": "nearby",
+        "sources": "sources",
+        "ownerToConfirm": "ownerToConfirm"
+      },
+      "words": [500, 900],
+      "exclude": ["hobart"]
+    },
+    "suburbService": {
+      "label": "Página de servicio + suburbio",
+      "route": "/service-areas/{suburb}/{service}",
+      "dir": "content/local-services",
+      "file": "{suburb}--{service}.ts",
+      "model": "content/local-services/types.ts",
+      "modelName": "LocalServicePage",
+      "registry": "content/local-services/index.ts",
+      "template": "app/service-areas/[slug]/[service]/page.tsx",
+      "keys": { "suburb": "suburb", "service": "service" },
+      "fields": {
+        "title": "seo.title",
+        "description": "seo.description",
+        "h1": "h1",
+        "primaryKeyword": "seo.primaryKeyword",
+        "faq": "faqs",
+        "faqQuestion": "question",
+        "faqAnswer": "answer",
+        "nearby": "nearby",
+        "sources": "sources",
+        "ownerToConfirm": "ownerToConfirm"
+      },
+      "words": [600, 900],
+      "exclude": ["hobart"],
+      "requiresParent": "suburb"
+    }
+  },
+
+  "textIgnoreKeys": ["slug", "suburb", "service", "nearby", "sources", "ownerToConfirm", "meta", "href"],
+
+  "seoLimits": {
+    "titleMax": 60,
+    "titleHardMax": 65,
+    "descriptionMin": 120,
+    "descriptionMax": 160,
+    "faqMin": 3,
+    "faqMax": 5
+  },
+
+  "similarityThreshold": 0.2,
+  "maxPagesPerRun": 3,
+
+  "bannedPhrases": [
+    "we are the best", "top-notch", "second to none", "look no further", "one-stop shop",
+    "in today's fast-paced world", "your satisfaction is our priority", "we pride ourselves",
+    "cutting-edge", "unparalleled", "like never before", "nestled", "bustling",
+    "vibrant community", "hidden gem", "elevate your", "unlock", "seamless",
+    "world-class", "state-of-the-art", "peace of mind guaranteed"
+  ],
+
+  "forbiddenClaims": [
+    { "pattern": "\\$\\s?\\d", "reason": "precio (el negocio solo trabaja con presupuestos)" },
+    { "pattern": "\\b(per hour|hourly rate|flat rate|fixed price)\\b", "reason": "precio" },
+    { "pattern": "\\b\\d+\\+?\\s*years?\\b", "reason": "años de experiencia (no confirmados)" },
+    { "pattern": "\\b(fully insured|insured|insurance|public liability)\\b", "reason": "seguro (no confirmado)" },
+    { "pattern": "\\b(certified|accredited|licensed|qualified)\\b", "reason": "certificación (no confirmada)" },
+    { "pattern": "\\bguarantee[ds]?\\b", "reason": "garantía (no confirmada)" },
+    { "pattern": "\\b(eco-friendly|environmentally friendly|non-toxic|chemical-free|biodegradable|green products)\\b", "reason": "productos ecológicos (no verificados)" },
+    { "pattern": "\\b(5-star|five-star|award|rated)\\b", "reason": "reseñas o premios (no existen todavía)" },
+    { "pattern": "\\b(hundreds|thousands) of\\b", "reason": "cifra de clientes o trabajos inventada" }
+  ]
+}

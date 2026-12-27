@@ -4,6 +4,7 @@
 
 import type { MetadataRoute } from "next";
 import { hasRealProjects } from "@/config/projects";
+import { serviceAreas } from "@/config/service-areas";
 import { services } from "@/config/services";
 import { absoluteUrl } from "@/config/site";
 import { hasRealPosts, posts } from "@/content/blog/posts";
@@ -27,9 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Individual pages only once they exist (hasPage: true in config).
     ...services.filter((service) => service.hasPage).map((service) => page(`/services/${service.slug}`, 0.8)),
-    // Suburb pages: add this line back once app/service-areas/[slug] is built
-    // (phase 2). Until then they don't exist and must not be listed.
-    // ...serviceAreas.filter((area) => area.hasPage).map((area) => page(`/service-areas/${area.slug}`, 0.7)),
+    // Suburb pages: only published ones (drafts 404 in production).
+    ...serviceAreas.filter((area) => area.hasPage).map((area) => page(`/service-areas/${area.slug}`, 0.7)),
     ...posts
       .filter((post) => !post.placeholder)
       .map((post) => page(`/blog/${post.slug}`, 0.5, { lastModified: post.date })),

@@ -1,0 +1,13 @@
+slug,nombre,categoria,activo,que_incluye,para_quien,nota_propia,por_confirmar
+regular-house-cleaning,Regular House Cleaning,Residential,si,kitchen benches splashbacks and appliance exteriors|bathrooms toilets and showers cleaned and sanitised|dusting vacuuming and mopping throughout|beds made and rooms tidied,busy households on a weekly fortnightly or monthly schedule,,exact list of inclusions
+airbnb-cleaning,Airbnb Cleaning,Residential,si,full turnover clean between check-out and check-in|fresh linen and towels and beds remade|kitchen and bathroom reset for the next guest|flexible scheduling around bookings,Airbnb and short-stay hosts,,exact list of inclusions|whether linen is supplied or only changed
+deep-cleaning,Deep Cleaning,Residential,si,detailed top-to-bottom clean,homes that need extra attention,,exact list of inclusions
+end-of-lease-cleaning,End of Lease Cleaning,Residential,si,thorough vacate clean to hand the property back,tenants moving out and landlords,,exact list of inclusions|whether a re-clean is offered if the agent asks
+once-off-cleaning,Once-off Cleaning,Residential,si,single clean with no ongoing booking,people before an event an inspection or a sale,,exact list of inclusions|how it differs from Deep Cleaning
+commercial-cleaning,Commercial Cleaning,Commercial,si,reliable cleaning for shops clinics and shared commercial spaces,shops clinics and shared spaces,,exact list of inclusions|types of premises accepted
+office-cleaning,Office Cleaning,Commercial,si,clean tidy workspaces on a schedule around your team,offices,,exact list of inclusions|after-hours availability
+restaurant-cleaning,Restaurant & Hospitality Cleaning,Commercial,si,kitchen floors and surfaces|front of house|bathrooms,restaurants cafes and bars,,exact scope (kitchen deep clean? rangehoods and exhaust canopies?)|hours available
+builders-cleaning,Builders / Post-Construction Cleaning,Specialist,si,dust and debris removal for handover,builders and renovators,,exact scope|construction stages covered
+carpet-cleaning,Carpet Cleaning,Specialist,si,refresh carpets and rugs,homes and workplaces,,cleaning method (steam / hot water extraction / dry)|whether rugs and upholstery are included
+window-cleaning,Window Cleaning,Specialist,si,streak-free internal and external glass,homes and businesses,,maximum height or storeys|whether tracks screens and frames are included
+caulking,Caulking,Specialist,si,internal and external caulking for a clean finish,homes and bathrooms,,exact scope (removal and replacement of old silicone? areas covered)

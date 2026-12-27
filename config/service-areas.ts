@@ -10,6 +10,8 @@
 // To add a suburb, add a line here. Its name must match the OpenStreetMap
 // locality name used in data/hobart-map.ts so it appears on the map.
 
+import { areaPages, publishedAreaPages } from "@/content/areas";
+
 export type ServiceRegion = "Hobart & inner south" | "Kingborough" | "Eastern Shore";
 
 /** Display order of the regions on /service-areas. */
@@ -23,26 +25,38 @@ export type ServiceArea = {
    * Whether the suburb has its own SEO landing page (/service-areas/<slug>).
    * Hobart never does: the homepage already targets "cleaning services
    * Hobart", and a second page with the same intent would compete with it
-   * (keyword cannibalisation). Set to true only once the page is built.
+   * (keyword cannibalisation). Not set by hand: it's true once the suburb has
+   * a published page in content/areas (no owner points left to confirm).
    */
   hasPage: boolean;
 };
 
-export const serviceAreas: ServiceArea[] = [
-  { slug: "hobart", name: "Hobart", region: "Hobart & inner south", hasPage: false },
-  { slug: "sandy-bay", name: "Sandy Bay", region: "Hobart & inner south", hasPage: false },
-  { slug: "howrah", name: "Howrah", region: "Eastern Shore", hasPage: false },
-  { slug: "mornington", name: "Mornington", region: "Eastern Shore", hasPage: false },
-  { slug: "rokeby", name: "Rokeby", region: "Eastern Shore", hasPage: false },
-  { slug: "kingston", name: "Kingston", region: "Kingborough", hasPage: false },
-  { slug: "south-hobart", name: "South Hobart", region: "Hobart & inner south", hasPage: false },
-  { slug: "battery-point", name: "Battery Point", region: "Hobart & inner south", hasPage: false },
-  { slug: "mount-nelson", name: "Mount Nelson", region: "Hobart & inner south", hasPage: false },
-  { slug: "tolmans-hill", name: "Tolmans Hill", region: "Hobart & inner south", hasPage: false },
-  { slug: "taroona", name: "Taroona", region: "Kingborough", hasPage: false },
-  { slug: "bellerive", name: "Bellerive", region: "Eastern Shore", hasPage: false },
-  { slug: "blackmans-bay", name: "Blackmans Bay", region: "Kingborough", hasPage: false },
+const areaList: Omit<ServiceArea, "hasPage">[] = [
+  { slug: "hobart", name: "Hobart", region: "Hobart & inner south" },
+  { slug: "sandy-bay", name: "Sandy Bay", region: "Hobart & inner south" },
+  { slug: "howrah", name: "Howrah", region: "Eastern Shore" },
+  { slug: "mornington", name: "Mornington", region: "Eastern Shore" },
+  { slug: "rokeby", name: "Rokeby", region: "Eastern Shore" },
+  { slug: "kingston", name: "Kingston", region: "Kingborough" },
+  { slug: "south-hobart", name: "South Hobart", region: "Hobart & inner south" },
+  { slug: "battery-point", name: "Battery Point", region: "Hobart & inner south" },
+  { slug: "mount-nelson", name: "Mount Nelson", region: "Hobart & inner south" },
+  { slug: "tolmans-hill", name: "Tolmans Hill", region: "Hobart & inner south" },
+  { slug: "taroona", name: "Taroona", region: "Kingborough" },
+  { slug: "bellerive", name: "Bellerive", region: "Eastern Shore" },
+  { slug: "blackmans-bay", name: "Blackmans Bay", region: "Kingborough" },
 ];
+
+// In development drafts count too, so the owner can follow the links from the
+// homepage map and lists while reviewing a page. In production only published
+// pages are linked: a draft 404s there.
+const linkedPages = process.env.NODE_ENV === "production" ? publishedAreaPages : areaPages;
+const publishedSlugs = new Set(linkedPages.map((page) => page.slug));
+
+export const serviceAreas: ServiceArea[] = areaList.map((area) => ({
+  ...area,
+  hasPage: area.slug !== "hobart" && publishedSlugs.has(area.slug),
+}));
 
 /** Its own page if it has one, otherwise its entry on the /service-areas hub. */
 export function serviceAreaHref(area: ServiceArea) {

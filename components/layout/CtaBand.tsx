@@ -8,11 +8,14 @@ export function CtaBand({
   heading = "Ready for a cleaner home?",
   text = "Tell us about your property and we'll send you a free, tailored quote. There's no obligation to book.",
   service,
+  suburb,
 }: {
   heading?: string;
   text?: string;
   /** Preselects a service in the quote form, e.g. on a service page. */
   service?: string;
+  /** Preselects a suburb in the quote form, e.g. on a suburb page. */
+  suburb?: string;
 }) {
   return (
     <section aria-labelledby="cta-band-heading" className="bg-mint py-16 md:py-20">
@@ -28,6 +31,7 @@ export function CtaBand({
         </div>
         <QuoteLink
           service={service}
+          suburb={suburb}
           trackLocation="cta_band"
           className="relative inline-flex h-14 shrink-0 items-center gap-2 self-start overflow-hidden rounded-control bg-action px-8 text-[1.0625rem] font-semibold text-white shadow-soft before:absolute before:inset-0 before:bg-primary before:opacity-0 before:transition-opacity hover:before:opacity-20 lg:self-center"
         >

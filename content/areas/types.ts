@@ -24,6 +24,9 @@ export type AreaPage = {
     secondaryKeywords: string[];
   };
 
+  /** Visible page heading. Natural wording, different from seo.title. */
+  h1: string;
+
   /** First paragraph. Must include the primary keyword naturally. */
   intro: string;
 
